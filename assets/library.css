@@ -138,9 +138,14 @@ html[data-theme="dark"] .shelf[data-shelf="german"] .book-card { --edge: #a39a89
 .global-search input::-webkit-search-cancel-button { display: none; }
 .global-search .btn { min-height: 48px; }
 .search-options { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin: 18px 0 38px; font: 14px var(--ui); }
-.select-wrap { display: flex; align-items: center; gap: 10px; }
+.select-wrap { position: relative; display: flex; align-items: center; gap: 10px; }
+.select-wrap::after {
+  content: ""; position: absolute; right: 15px; bottom: 19px;
+  width: 7px; height: 7px; border: solid var(--text); border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg); pointer-events: none;
+}
 .select-wrap label { color: var(--muted); }
-.select-wrap select { min-height: 42px; max-width: 300px; padding: 0 30px 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); font: 14px var(--ui); }
+.select-wrap select { -webkit-appearance: none; appearance: none; min-height: 42px; max-width: 300px; padding: 0 36px 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); font: 14px var(--ui); }
 .search-tip { margin: 0 0 0 auto; color: var(--muted); font: 13px/1.5 var(--ui); }
 .search-results { min-height: 320px; border-top: 1px solid var(--text); }
 .results-top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 24px 0 18px; }
