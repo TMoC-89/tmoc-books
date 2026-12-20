@@ -248,6 +248,30 @@ def reader_contents(book):
     return result, True
 
 
+def grouped_toc(entries, groups, lang):
+    # Groups are only for browsing. Only original destinations become links.
+    starts = {lang + '-' + g['start']: g[lang] for g in groups}
+    batches = []
+    for entry in entries:
+        if entry.get('kind') == 'notes':
+            continue
+        if entry['id'] in starts:
+            batches.append((starts[entry['id']], []))
+        batches[-1][1].append(dict(entry, children=[]))
+    if len(batches) != len(groups):
+        raise ValueError('Missing starting point in ' + lang + ' contents')
+    out = ['<ol>']
+    for index, (name, items) in enumerate(batches):
+        ident = f'group-{lang}-{index}'
+        toggle = (f'<button class="toc-toggle" type="button" aria-controls="{ident}" aria-expanded="false">'
+                  f'{icon("chevron")}<span>{esc(name)}</span><small aria-hidden="true">{len(items)}</small></button>')
+        listing = render_toc(items, lang, False, [0]).replace('<ol>', f'<ol id="{ident}" hidden>', 1)
+        out.append(f'<li class="toc-group"><div class="toc-row">{toggle}</div>{listing}</li>')
+    # Keep the references one click away.
+    notes = [dict(e, children=[]) for e in entries if e.get('kind') == 'notes']
+    return ''.join(out) + render_toc(notes, lang, False, [0])[4:]
+
+
 def render_toc(nodes, lang, collapse, uid):
     out = ['<ol>']
     for n in nodes:
@@ -286,14 +310,14 @@ def both(d, langs, tag='span', cls=''):
 
 
 UI = {
-    'library': {'en': 'Library', 'ar': 'المكتبة', 'fr': 'Bibliothèque', 'zh': '书库'},
-    'search': {'en': 'Search the library', 'ar': 'البحث في المكتبة', 'fr': 'Rechercher dans la bibliothèque', 'zh':'搜索书库'},
-    'back_search': {'en': 'Back to search results', 'ar': 'العودة إلى نتائج البحث', 'fr': 'Retour aux résultats', 'zh': '返回搜索结果'},
-    'contents': {'en': 'Contents', 'ar': 'المحتويات', 'fr': 'Sommaire', 'zh': '目录'},
-    'begin': {'en': 'Begin reading', 'ar': 'ابدأ القراءة', 'fr': 'Commencer la lecture', 'zh': '开始阅读'},
-    'continue': {'en': 'Continue', 'ar': 'تابع القراءة', 'fr': 'Continuer', 'zh': '继续阅读'},
-    'download': {'en': 'Download', 'ar': 'تنزيل', 'fr': 'Télécharger', 'zh':'下载'},
-    'bilingual': {'en': 'Bilingual edition', 'ar': 'طبعة ثنائية اللغة', 'fr': 'Édition bilingue', 'zh': '中英双语版'},
+    'library': {'en': 'Library', 'ar': 'المكتبة', 'fr': 'Bibliothèque', 'es': 'Biblioteca', 'tr': 'Kütüphane', 'zh': '书库'},
+    'search': {'en': 'Search the library', 'ar': 'البحث في المكتبة', 'fr': 'Rechercher dans la bibliothèque', 'es': 'Buscar en la biblioteca', 'tr': 'Kütüphanede ara', 'zh':'搜索书库'},
+    'back_search': {'en': 'Back to search results', 'ar': 'العودة إلى نتائج البحث', 'fr': 'Retour aux résultats', 'es': 'Volver a los resultados', 'tr': 'Sonuçlara dön', 'zh': '返回搜索结果'},
+    'contents': {'en': 'Contents', 'ar': 'المحتويات', 'fr': 'Sommaire', 'es': 'Índice', 'tr': 'İçindekiler', 'zh': '目录'},
+    'begin': {'en': 'Begin reading', 'ar': 'ابدأ القراءة', 'fr': 'Commencer la lecture', 'es': 'Empezar a leer', 'tr': 'Okumaya başla', 'zh': '开始阅读'},
+    'continue': {'en': 'Continue', 'ar': 'تابع القراءة', 'fr': 'Continuer', 'es': 'Continuar', 'tr': 'Devam et', 'zh': '继续阅读'},
+    'download': {'en': 'Download', 'ar': 'تنزيل', 'fr': 'Télécharger', 'es': 'Descargar', 'tr': 'İndir', 'zh':'下载'},
+    'bilingual': {'en': 'Bilingual edition', 'ar': 'طبعة ثنائية اللغة', 'fr': 'Édition bilingue', 'es': 'Edición bilingüe', 'tr': 'İki dilli baskı', 'zh': '中英双语版'},
 }
 
 LANGUAGES = {
@@ -301,6 +325,8 @@ LANGUAGES = {
     'ar': {'name': 'Arabic', 'short': 'عربي', 'native': 'العربية', 'download': 'Arabic original · النص العربي'},
     'fr': {'name': 'French', 'short': 'FR', 'native': 'Français', 'download': 'French original · Texte français'},
     'de': {'name': 'German', 'short': 'DE', 'native': 'Deutsch', 'download': 'German original · Deutscher Text'},
+    'es': {'name': 'Spanish', 'short': 'ES', 'native': 'Español', 'download': 'Spanish original · Español'},
+    'tr': {'name': 'Turkish', 'short': 'TR', 'native': 'Türkçe', 'download': 'Turkish · Otomatik metin'},
     'zh': {'name': 'Chinese', 'short': '中文', 'native': '中文', 'download': 'Chinese original · 中文原文'},
 }
 
@@ -369,12 +395,14 @@ def render_reader(book, library, content, views, prefix, site):
         'inLanguage': langs, 'url': canonical, 'isAccessibleForFree': True,
         'publisher': {'@type': 'Organization', 'name': f"{site['name']} — {site['tagline']}"},
     }
+    if book.get('translator'):
+        jsonld['translator'] = {'@type': 'Person', 'name': book['translator']}
     if series:
         jsonld['isPartOf'] = {'@type': 'BookSeries', 'name': series['title']}
         jsonld['name'] = f"{title_en} — Volume {vol['roman']}: {vol['title']}"
 
     parts = [head(title=doc_titles['en'], description=description, prefix=prefix, canonical=canonical, site=site,
-                  og_type='book', boot=boot, extra=f' data-lang="{langs[0]}"', translate='zh' not in langs,
+                  og_type='book', boot=boot, extra=f' data-lang="{langs[0]}"', translate=not any(l in langs for l in ('zh', 'tr', 'es')),
                   css=f'<link rel="stylesheet" href="{asset("assets/base.css", prefix)}">\n<link rel="stylesheet" href="{asset("assets/reader.css", prefix)}">'
                   + (f'\n<link rel="stylesheet" href="{asset("assets/reviewer.css", prefix)}">' if book.get('review') else '')
                   + (f'\n<link rel="stylesheet" href="{asset(book["contentsStylesheet"], prefix)}">' if book.get('contentsStylesheet') else ''))]
@@ -396,6 +424,9 @@ def render_reader(book, library, content, views, prefix, site):
         switches = ''.join(f'<span data-l="{l}" lang="{source if l == "en" else "en"}">{LANGUAGES[source if l == "en" else "en"]["short"]}</span>' for l in langs)
         lang_btn = (f'<button class="icon-btn lang-btn reading-only" id="lang-toggle" type="button" aria-label="{label}" title="{label}">'
                     f'{switches}</button>')
+    if book.get('printedPages'):
+        lang_btn = ('<button class="icon-btn reading-only" id="scan-current" data-l="en" type="button" aria-label="View Turkish scan" title="View Turkish scan">'
+                    '<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 9h8M8 12h8M8 15h5"/></svg><span>Scan</span></button>') + lang_btn
     review_btn = ''
     if book.get('review'):
         review_btn = (f'<button class="icon-btn review-enter-btn reading-only" id="review-enter" type="button" aria-label="Reviewer Mode: mark passages and suggest corrections" '
@@ -440,13 +471,17 @@ def render_reader(book, library, content, views, prefix, site):
             items += f'<li><a href="{href}"{cur} title="Volume {v["roman"]}: {esc(v["title"])}">{v["roman"]}</a></li>'
         side.append(f'<nav class="volume-switch" aria-label="Volumes"><span class="side-heading">{both({"en": "Volume", "ar": "المجلد", "fr": "Tome"}, langs)}</span><ol>{items}</ol></nav>')
     side.append(f'<h2 class="side-heading" id="toc-heading">{both(UI["contents"], langs)}</h2>')
+    if book.get('printedPages'):
+        limit = int(book['printedPages'])
+        side.append(f'<form id="page-jump" role="search" data-max="{limit}">{icon("search")}<input type="search" id="page-number" autocomplete="off" aria-label="Find a section or printed page" placeholder="Section or page (1–{limit})"><button type="submit" hidden>{both({"en":"Go","tr":"Git"}, langs)}</button></form><p role="status" id="toc-status" hidden></p>')
     total_items = sum(len(v) for v in book['nav'].values()) / max(1, len(book['nav']))
     contents, reviewed = reader_contents(book)
     for l in langs:
         tree = nav_tree(contents[l])
         rtl = f' lang="{l}" dir="{"rtl" if l == "ar" else "ltr"}"'
         cls = 'toc toc-reviewed' if reviewed else 'toc'
-        side.append(f'<nav class="{cls}" data-l="{l}"{rtl} aria-labelledby="toc-heading">{render_toc(tree, l, total_items > 40, [0])}</nav>')
+        links = grouped_toc(contents[l], book['contentsGroups'], l) if book.get('contentsGroups') else render_toc(tree, l, total_items > 40, [0])
+        side.append(f'<nav class="{cls}" data-l="{l}"{rtl} aria-labelledby="toc-heading">{links}</nav>')
     dl = []
     for l in langs:
         f = book['downloads'].get(l)
@@ -455,8 +490,12 @@ def render_reader(book, library, content, views, prefix, site):
             dl.append(f'<li><a class="side-link" href="{esc(quote(f))}" download>{icon("download")}<span>{name}</span><small>.md</small></a></li>')
     if series:
         dl.append(f'<li><a class="side-link" href="../{esc(quote(series["zip"]))}" download>{icon("download")}<span>All {NUMBER_WORDS["en"].get(count, count)} volumes</span><small>.zip</small></a></li>')
+    for extra in book.get('extraDownloads', []):
+        name = extra['file']
+        dl.append(f'<li><a class="side-link" href="{esc(quote(name))}" download>{icon("download")}<span>{both(extra["label"], langs)}</span><small>{esc(os.path.splitext(name)[1])}</small></a></li>')
     if book.get('bilingualZip'):
-        dl.append(f'<li><a class="side-link" href="{esc(quote(book["bilingualZip"]))}" download>{icon("download")}<span>Both languages</span><small>.zip</small></a></li>')
+        bundle = both({'en': 'Both languages', 'es': 'Ambos idiomas', 'tr': 'Her iki dil'}, langs) if any(l in langs for l in ('es', 'tr')) else 'Both languages'
+        dl.append(f'<li><a class="side-link" href="{esc(quote(book["bilingualZip"]))}" download>{icon("download")}<span>{bundle}</span><small>.zip</small></a></li>')
     side.append(f'<div class="side-downloads"><h2 class="side-heading">{both(UI["download"], langs)}</h2><ul>{"".join(dl)}</ul></div>\n</aside>\n<div class="sidebar-backdrop" aria-hidden="true"></div>\n')
     parts.append(''.join(side))
 
@@ -476,6 +515,13 @@ def render_reader(book, library, content, views, prefix, site):
         }.get(source, '')
         note = (f'<p class="cover-note"><span data-l="en">English translation with the {LANGUAGES[source]["name"]} original. Switch between them at any point with the <b lang="{source}">{LANGUAGES[source]["short"]}</b> button.</span>'
                 f'{source_note}</p>')
+    credit = ''
+    if book.get('translator'):
+        name = book['translator']
+        json_credit = {'en': 'Translated by ' + name, 'es': 'Traducción al inglés de ' + name, 'tr': 'İngilizce çeviri · ' + name}
+        credit = f'<p class="translator">{both(json_credit, langs)}</p>'
+    if book.get('readerNote'):
+        note = f'<p class="cover-note">{both(book["readerNote"], langs)}</p>'
     subtitle = f'<p class="subtitle">{both(book["subtitle"], langs)}</p>' if L(book['subtitle'], 'en') else ''
     parts.append(f'''<div class="layout">
 <main class="main" id="main">
@@ -484,7 +530,7 @@ def render_reader(book, library, content, views, prefix, site):
 <p class="eyebrow">{both(kicker, langs)}</p>
 <h1 id="book-title">{both(book['title'], langs)}</h1>
 {subtitle}
-<p class="author">{both(book['author'], langs)}</p>
+<p class="author">{both(book['author'], langs)}</p>{credit}
 <p class="edition">{both(book['edition'], langs)}</p>
 <div class="cover-actions">{begin}<a class="btn resume-btn" id="resume-btn" href="#" hidden>{icon("bookmark")}<span>{both(UI["continue"], langs)}</span><span class="where"></span></a></div>
 {note}
@@ -552,11 +598,12 @@ def render_home(library, stats, site):
         langs = f'English · <bdi lang="{original["lang"]}">{LANGUAGES[original["lang"]]["native"]}</bdi>' if original else 'English'
         meta = [f'{vols} volumes' if vols > 1 else '', langs, reading_time(stats[b['href']])]
         meta = ' <span aria-hidden="true">·</span> '.join(m for m in meta if m)
+        credit = f'<span class="card-credit">Translated by <bdi>{esc(b["translator"])}</bdi></span>' if b.get('translator') else ''
         cards.setdefault(b['shelf'], []).append(
             f'<li><a class="book-card" href="{esc(b["href"])}" data-progress-key="{esc(",".join(r.replace("/", "-") for r in b["readers"]))}">'
             f'<span class="card-top"><span class="card-no">№ {b["no"]:02d}</span>{tag}</span>'
             f'<span class="card-body"><h3 class="card-title">{esc(b["title"])}</h3>{sub}{ar}</span>'
-            f'<span class="card-foot"><span class="card-author">{esc(b["author"])}</span><span class="card-meta">{meta}</span></span>'
+            f'<span class="card-foot"><span class="card-author">{esc(b["author"])}</span>{credit}<span class="card-meta">{meta}</span></span>'
             f'<span class="card-progress" hidden></span>'
             f'<span class="card-arrow" aria-hidden="true">{icon("arrow-up-right")}</span></a></li>')
     filters = [f'<button type="button" data-filter="all" aria-pressed="true">All works <span>{len(books)}</span></button>']
@@ -580,18 +627,20 @@ def render_home(library, stats, site):
 {site_header(prefix, site)}
 <main>
 <section class="hero" aria-labelledby="library-title">
-<div><p class="eyebrow">An Infrared Community initiative</p><h1 id="library-title">The Library<span class="title-stop">.</span></h1><p class="hero-caption">Across languages. Open to everyone.</p></div>
+<div><p class="eyebrow">An Infrared Community initiative</p><h1 id="library-title">The Library<span class="title-stop">.</span></h1><p class="hero-caption">Across languages, open to everyone.</p></div>
 <div class="hero-intro"><p>Previously untranslated books from around the world, brought into modern, readable English.</p>
 <form class="hero-search" action="search/" role="search"><label class="sr-only" for="hero-q">Search every book</label>{icon("search")}<input id="hero-q" name="q" type="search" placeholder="Search every book…" autocomplete="off" enterkeyhint="search"><button type="submit" class="icon-btn" aria-label="Search">{icon("arrow-right")}</button></form></div>
 </section>
 <section class="continue" id="continue" aria-labelledby="continue-title" hidden><div class="section-head"><h2 id="continue-title">Continue reading</h2></div><ul class="continue-list" role="list"></ul></section>
 <section id="collection" class="collection" aria-labelledby="collection-title" tabindex="-1">
 <div class="section-head"><h2 id="collection-title">The collection</h2><p>{len(books)} works <span aria-hidden="true">/</span> {langs_n} source languages <span aria-hidden="true">/</span> Free to read</p></div>
-<div class="filters" role="group" aria-label="Filter by original language" hidden>{"".join(filters)}</div>
+<div class="filters" hidden><div class="language-filters" role="group" aria-label="Filter by original language">{"".join(filters)}</div>
+<label class="book-filter">{icon("search")}<input type="search" id="book-filter" aria-label="Filter by title, author or translator" placeholder="Title or contributor" autocomplete="off"></label></div>
+<p id="no-books" hidden>No matching books. <button type="button">Clear filters</button></p>
 <p id="result-count" class="sr-only" role="status" aria-live="polite"></p>
 <div class="shelves">{"".join(shelf_html)}</div>
 </section>
-<section class="about" id="about" aria-labelledby="about-title"><div><p class="eyebrow">A shared undertaking</p><h2 id="about-title">Discovering books.<br>Bridging civilisations.</h2></div>
+<section class="about" id="about" aria-labelledby="about-title"><div><p class="eyebrow">A shared undertaking</p><h2 id="about-title">Discovering books &amp;<br>bridging civilisations.</h2></div>
 <div class="about-copy"><p>The Library is an Infrared Community initiative to make previously untranslated books accessible to English readers.</p>
 <p>Where available, the original text sits alongside the translation: switch between them while reading, or compare them passage by passage in Reviewer Mode. Every work is free to read, and each can be downloaded as Markdown for reading offline.</p>
 <p class="credit">Translated by TMoC and other community members using frontier AI models.</p></div></section>
@@ -667,7 +716,7 @@ def render_series(key, library, stats, site):
 def render_search_page(library, site):
     prefix = '../'
     canonical = site['baseUrl'] + 'search/'
-    out = [head(title=f'Search — {site["name"]}', description='Search every text in The Library: English translations and original texts in Arabic, French, German, and Chinese.',
+    out = [head(title=f'Search — {site["name"]}', description='Search every text in The Library: English translations and original texts in Arabic, Chinese, French, German, Spanish and Turkish.',
                 prefix=prefix, canonical=canonical, site=site, boot=THEME_BOOT,
                 css=f'<link rel="stylesheet" href="{asset("assets/base.css", prefix)}">\n<link rel="stylesheet" href="{asset("assets/library.css", prefix)}">')]
     out.append(f'<script>window.SEARCH_WORKER={json.dumps(asset("search/search-worker.js", prefix).replace("../search/", ""))};</script>\n')
@@ -680,13 +729,13 @@ def render_search_page(library, site):
 <main>
 <div class="search-heading"><p class="eyebrow">Explore the texts</p><h1>Follow a thought<span class="title-stop">.</span></h1><p>Find a passage anywhere in the Library’s translations and original texts.</p></div>
 <form class="global-search" id="search-form" role="search"><label class="sr-only" for="query">Search all texts</label>{icon("search")}<input id="query" name="q" type="search" placeholder="A name, an idea, a phrase…" maxlength="120" autocomplete="off" enterkeyhint="search" spellcheck="false"><button type="button" class="icon-btn clear-btn" id="clear-query" aria-label="Clear search" hidden>{icon("close")}</button><button type="submit" class="btn primary">Search</button></form>
-<div class="search-options"><div class="select-wrap"><label for="work-filter">Work</label><select id="work-filter"><option value="all">All works</option></select></div><div class="select-wrap"><label for="language-filter">Language</label><select id="language-filter"><option value="all">All languages</option><option value="en">English</option><option value="ar">Arabic</option><option value="fr">French</option><option value="de">German</option><option value="zh">Chinese</option></select></div><p class="search-tip">Use “quotation marks” for an exact phrase.</p></div>
+<div class="search-options"><div class="select-wrap"><label for="work-filter">Work</label><select id="work-filter"><option value="all">All works</option></select></div><div class="select-wrap"><label for="language-filter">Language</label><select id="language-filter"><option value="all">All languages</option><option value="en">English</option><option value="ar">Arabic</option><option value="fr">French</option><option value="de">German</option><option value="zh">Chinese</option><option value="es">Spanish</option><option value="tr">Turkish</option></select></div><p class="search-tip">Use “quotation marks” for an exact phrase.</p></div>
 <section class="search-results" id="search-results" aria-labelledby="results-title" tabindex="-1">
 <div class="results-top"><h2 id="results-title">A place to begin</h2><span id="result-summary" role="status" aria-live="polite" aria-atomic="true"></span></div>
 <div class="search-progress" id="search-progress" hidden><span></span></div>
 <div id="search-intro" class="search-intro"><h3>Where will a word take you?</h3><p>Search inside every book, then follow a passage back to its place in the text.</p>
 <div class="suggestions" aria-label="Suggestions"><button type="button" data-query="Marx">Marx</button><button type="button" data-query="Hegel">Hegel</button><button type="button" data-query="Ibn Sina">Ibn Sīnā</button><button type="button" data-query="Karbala">Karbala</button><button type="button" data-query="Sohrawardi">Sohrawardî</button><button type="button" data-query="&quot;social justice&quot;">“social justice”</button><button type="button" data-query="الحرية" lang="ar" dir="rtl">الحرية</button></div>
-<p class="search-note">English, Arabic, French and German · Accents and Arabic vowel marks are optional · Arabic words match with or without prefixes like ال and و</p></div>
+<p class="search-note">Accents and Arabic vowel marks are optional · Arabic words match with or without prefixes like ال and و</p></div>
 <div id="search-message" class="search-message" hidden></div><ol id="results-list" class="results-list"></ol><div class="more-row"><button id="load-more" class="btn" type="button" hidden>More passages</button></div>
 </section>
 <noscript><p class="search-message">Search needs JavaScript. You can still <a href="../">browse and read every book</a>.</p></noscript>
@@ -737,6 +786,9 @@ def validate(book, content, views, problems):
                 problems.append(f'{book["path"]}: nav link #{it["id"]} ({lang}) has no target')
     if book.get('bilingualZip') and not os.path.exists(os.path.join(ROOT, book['path'], book['bilingualZip'])):
         problems.append(f'{book["path"]}: bilingual archive is missing')
+    for item in book.get('extraDownloads', []):
+        if not os.path.isfile(os.path.join(ROOT, book['path'], item['file'])):
+            problems.append(f'{book["path"]}: download {item["file"]} is missing')
     for lang, f in book['downloads'].items():
         if not os.path.exists(os.path.join(ROOT, book['path'], f)):
             problems.append(f'{book["path"]}: download {f} is missing')

@@ -7,6 +7,18 @@
   },
   "shelves": [
     {
+      "id": "turkish",
+      "label": "From the Turkish",
+      "region": "Anatolia",
+      "language": "Turkish"
+    },
+    {
+      "id": "spanish",
+      "label": "From the Spanish",
+      "region": "Europe",
+      "language": "Spanish"
+    },
+    {
       "id": "arabic",
       "label": "From the Arabic",
       "region": "Arab World",
@@ -33,10 +45,45 @@
   ],
   "books": [
     {
+      "no": 15,
+      "shelf": "spanish",
+      "href": "stalin-the-leader/",
+      "tag": "New",
+      "title": "Stalin, the Leader",
+      "subtitle": "Volume I",
+      "originalTitle": {
+        "lang": "es",
+        "text": "Stalin, el líder · Tomo I"
+      },
+      "author": "Jaime Canales Garrido",
+      "translator": "catEat",
+      "readers": [
+        "stalin-the-leader"
+      ],
+      "description": "Jaime Canales Garrido follows Stalin from his childhood in Georgia through the October Revolution and the early Soviet years. Volume I, in English and Spanish, with the original photographs and notes."
+    },
+    {
+      "no": 14,
+      "shelf": "turkish",
+      "href": "buyruk/",
+      "tag": "New",
+      "title": "Buyruk",
+      "subtitle": "The Command",
+      "originalTitle": {
+        "lang": "tr",
+        "text": "Buyruk · 1958"
+      },
+      "author": "Compiled by Sefer Aytekin",
+      "translator": "Spiros",
+      "readers": [
+        "buyruk"
+      ],
+      "description": "Sefer Aytekin’s collection of teachings, rituals and manuscript accounts from Anatolia. Read the English translation beside the scanned Turkish edition of 1958."
+    },
+    {
       "no": 13,
       "shelf": "arabic",
       "href": "secret-movements-in-islam/",
-      "tag": "Latest addition",
       "title": "Secret Movements in Islam",
       "subtitle": "Five studies of dissent in Islamic history",
       "originalTitle": {

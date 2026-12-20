@@ -52,11 +52,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .meter i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
 
 .collection { padding-top: 26px; border-top: 1px solid var(--text); }
-.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 30px; }
-.filters button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--muted); font: 500 14px/1 var(--ui); }
-.filters button span { margin-left: 6px; font-size: 12px; opacity: .8; }
-.filters button:hover { color: var(--text); border-color: var(--line-strong); }
-.filters button[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
+.language-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.language-filters button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--muted); font: 500 14px/1 var(--ui); }
+.language-filters button span { margin-left: 6px; font-size: 12px; opacity: .8; }
+.language-filters button:hover { color: var(--text); border-color: var(--line-strong); }
+.language-filters button[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
 
 .shelves { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
 .shelf { margin: 0 0 44px; }
@@ -215,9 +215,9 @@ html[data-theme="dark"] .shelf[data-shelf="german"] .book-card { --edge: #a39a89
   .section-head { display: block; }
   .section-head h2 { font-size: 25px; }
   .section-head p { margin-top: 8px; font-size: 12px; }
-  .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px 24px; padding: 0 18px; scrollbar-width: none; gap: 5px; }
-  .filters button { flex: none; padding: 0 11px; font-size: 13.5px; }
-  .filters button span { margin-left: 4px; }
+  .language-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 0 18px; scrollbar-width: none; gap: 5px; }
+  .language-filters button { flex: none; padding: 0 11px; font-size: 13.5px; }
+  .language-filters button span { margin-left: 4px; }
   .shelves { display: block; }
   .books, .shelves.filtered .shelf .books, .volumes .books { grid-template-columns: 1fr; gap: 12px; }
   .book-card, .shelf:not([data-shelf="arabic"]) .book-card, .volume-card { min-height: 0; padding: 20px 20px 20px 22px; }
@@ -276,3 +276,38 @@ html[data-theme="dark"] .shelf[data-shelf="chinese"] .book-card { --edge: #c9b69
 .card-original[lang="zh"] { font-size: 21px; }
 .work-original[lang="zh"] { font-size: clamp(23px,3.2vw,36px); }
 .result blockquote[lang="zh"] { font-family: var(--chinese); font-size: 19px; line-height: 1.8; }
+
+.filters { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center; margin:0 0 30px; }
+.book-filter { display:flex; align-items:center; gap:9px; padding:0 14px; color:var(--muted); border:1px solid var(--line); border-radius:99px; }
+.book-filter:focus-within { border-color:var(--accent); }
+.book-filter input { width: 11rem; background:transparent; border:0; color:var(--text); font: 14px var(--ui); min-height:40px; outline:none; }
+.book-filter input::placeholder { color:var(--muted); }
+.book-filter .i { width:16px; height:16px; }
+#no-books button { color:var(--accent); background:none; border:0; text-decoration:underline; }
+.shelf[data-shelf="spanish"] .book-card { --edge:#af6145; }
+.shelf[data-shelf="turkish"] .book-card { --edge:#488478; }
+.shelves.filtered .books > li:only-child { grid-column: 1 / -1; }
+@media (max-width: 800px) {
+  .filters { display:grid; grid-template-columns:minmax(0,1fr); }
+  .book-filter input { flex:1; min-width:0; }
+  .language-filters { flex-wrap:wrap; }
+}
+
+.card-credit { color:var(--muted); font-size:13px; }
+.card-credit bdi { color:var(--accent); font-weight:600; }
+
+@media (min-width: 801px) and (max-width: 1110px) {
+  .language-filters button { padding-inline:10px; font-size:13px; }
+  .book-filter input { width:9rem; }
+}
+@media (min-width: 761px) {
+  .shelves:not(.filtered) .shelf[data-shelf="french"] { grid-row:span 2; }
+}
+
+/* Keep the library heading on its two intended lines on narrow screens. */
+@media screen and (min-width:641px) and (max-width:960px) {
+  .about h2 { font-size:clamp(26px,3.95vw,38px); }
+}
+@media screen and (max-width:640px) {
+  .about h2 { font-size:min(33px,8.3vw); }
+}

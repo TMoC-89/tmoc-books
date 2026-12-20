@@ -22,7 +22,7 @@ const manifest = () => (manifestPromise ||= fetchJson('data/manifest.json').then
 }));
 
 const normalise = s => s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/\u0640/g, '')
-  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase();
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().replace(/ı/g, 'i');
 const ARABIC = /[\u0600-\u06ff]/;
 let prefixes = [];
 const stem = w => { if (ARABIC.test(w)) for (const p of prefixes) if (w.startsWith(p) && w.length - p.length >= 3) return w.slice(p.length); return w; };

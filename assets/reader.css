@@ -21,11 +21,15 @@ body.reader { min-height: 100vh; }
 /* Everything that exists once per language carries data-l; only the active one is shown. */
 html[data-lang="en"] [data-l]:not([data-l="en"]),
 html[data-lang="ar"] [data-l]:not([data-l="ar"]),
+html[data-lang="es"] [data-l]:not([data-l="es"]),
+html[data-lang="tr"] [data-l]:not([data-l="tr"]),
 html[data-lang="fr"] [data-l]:not([data-l="fr"]),
 html[data-lang="zh"] [data-l]:not([data-l="zh"]) { display: none !important; }
 .language-view { display: none; }
 html[data-lang="en"] .language-view[data-lang="en"],
 html[data-lang="ar"] .language-view[data-lang="ar"],
+html[data-lang="es"] .language-view[data-lang="es"],
+html[data-lang="tr"] .language-view[data-lang="tr"],
 html[data-lang="fr"] .language-view[data-lang="fr"],
 html[data-lang="zh"] .language-view[data-lang="zh"] { display: block; }
 
@@ -469,3 +473,83 @@ html[data-lang="zh"] .cover-actions .btn, html[data-lang="zh"] .site-footer { fo
 .language-view[data-lang="zh"] .pager-link { font-family: var(--chinese-ui); }
 .language-view[data-lang="zh"] .pager-link span { letter-spacing: 0; }
 .language-view[data-lang="zh"] .book-section blockquote { border-inline-start: 2px solid var(--accent-line); }
+
+/* Printed editions with a scan for each page. */
+.book-section.print-page { padding-block: 1.25em .6em; }
+.edition-page .facsimile { margin:0 auto 1em; }
+.edition-page summary { cursor:pointer; color:var(--accent); font:500 14px/1.55 var(--ui); margin-bottom:1em; }
+.edition-page details { margin-bottom:1em; }
+.edition-page > h2:first-of-type { margin-top:.5em; }
+.edition-page p { margin:0 0 1em; }
+.edition-page .contents-line { display:flex; gap:1em; justify-content:space-between; border-bottom:1px solid var(--line); padding:.5em 0; text-decoration:none; }
+
+.cover .translator { font:500 14px/1.45 var(--ui); color:var(--accent); margin:8px 0 0; }
+
+body.review-mode #page-jump { display:none; }
+.edition-page .contents-line span { font-variant-numeric:tabular-nums; }
+
+/* Keep small archival portraits at their native size. */
+.book-section > .facsimile:has(img[src^="images/foto-"]) { width:fit-content; max-width:100%; }
+.book-section > .facsimile img[src^="images/foto-"] { width:auto; max-height:75vh; object-fit:contain; }
+.book-section > .facsimile + .facsimile-caption { text-align:center; font:500 13px/1.55 var(--ui); letter-spacing:.035em; text-wrap:balance; }
+
+.note-ref + .note-ref::before { content:', '; color:var(--accent); }
+/* Preserve the source anchors for scans, search and review. Only the printed
+   headings and paragraphs determine line breaks in the English reading view. */
+.language-view[data-lang="en"]:has(> .print-page) {
+  width:min(var(--measure), calc(100% - 2 * var(--gutter))); margin:auto;
+  font:400 var(--reader-size)/1.7 var(--serif); overflow-wrap:break-word;
+}
+.language-view[data-lang="en"]:has(> .print-page) > .book-section { width:100%; }
+.language-view[data-lang="en"] > .print-page,
+.language-view[data-lang="en"] > .print-page > .edition-page { display:contents; }
+.language-view .print-page.flow-in > .edition-page > p:first-child,
+.language-view .print-page.flow-out > .edition-page > p:last-child { display:inline; }
+.language-view .print-page.flow-in > .edition-page > p:first-child + p { margin-top:1em; }
+.language-view .print-page.blank-leaf p { margin:0; height:0; overflow:hidden; font-size:0; }
+.language-view .print-page[lang="en"] .edition-page > h2 { margin:1.9em 0 .8em; font-size:1.55em; text-wrap:balance; }
+.language-view .print-page[lang="en"] + .book-section:not(.print-page) { margin-top:2em; }
+#scan-current { font:550 13px var(--ui); gap:6px; }
+#scan-current .i { width:18px; }
+dialog.lightbox { width:100%; height:100%; max-width:none; max-height:none; border:0; margin:0; }
+dialog.lightbox:not([open]) { display:none; }
+dialog.lightbox figcaption { display:flex; align-items:center; justify-content:center; gap:1rem; }
+dialog.lightbox figcaption button { background:transparent; color:inherit; font:20px var(--ui); border:1px solid #ffffff55; border-radius:50%; width:38px; height:38px; flex:none; }
+dialog.lightbox figcaption button:hover { background:#ffffff22; }
+dialog.lightbox figcaption button:disabled { opacity:.35; }
+dialog.lightbox img { max-height:calc(100dvh - 125px); }
+@media (max-width:700px) { #scan-current span { display:none; } }
+@media print {
+  .language-view[data-lang="en"]:has(> .print-page) { width:100%; font-size:11pt; }
+  .language-view > .book-section + .book-section.print-page { break-before:auto; }
+}
+
+/* Find a heading or go directly to a printed page. */
+#page-jump { display:flex; align-items:center; gap:7px; border:1px solid var(--line); border-radius:var(--radius);
+  margin:4px 6px 12px; padding:0 9px; color:var(--muted); font:500 13px var(--ui); }
+#page-jump:focus-within { border-color:var(--accent); }
+#page-jump .i { width:16px; }
+#page-jump input { width:100%; min-width:0; padding:10px 0; font:inherit; border:0; background:none; color:var(--text); outline:none; }
+#page-jump input::placeholder { color:var(--muted); }
+#page-jump button { padding:4px; font:inherit; color:var(--accent); border:0; background:none; }
+#toc-status { margin:4px 10px; color:var(--muted); font:13px var(--ui); }
+.toc-group .toc-toggle { display:flex; width:100%; height:auto; text-align:left; padding:10px 8px;
+  gap:7px; font:550 13.5px/1.35 var(--ui); color:var(--text); }
+.toc-group .toc-toggle small { margin-left:auto; color:var(--muted); font:400 11px var(--ui); font-variant-numeric:tabular-nums; }
+.toc-group .toc-toggle .i { color:var(--muted); width:14px; height:14px; }
+.toc-group:has(a.active) .toc-toggle .i { color:var(--accent); }
+.toc-group .toc-toggle[aria-expanded="true"] { background:transparent; color:var(--accent); }
+.toc .toc-group ol { margin:0 0 6px 15px; padding-left:6px; }
+.toc .toc-group ol a { padding:7px 9px; }
+.toc .toc-group + li[data-kind="notes"] { border-top:1px solid var(--line); margin-top:8px; padding-top:6px; }
+body.review-mode .toc .toc-group ol[hidden] { display:none !important; }
+body.review-mode .toc .toc-group .toc-toggle { display:flex; }
+@media (max-width:960px) { #page-jump input { font-size:16px; } }
+
+
+.language-view .edition-page > h3 { font:italic 400 1.16em/1.4 var(--serif); margin:1.6em 0 .5em; }
+@media (max-width:380px) {
+  .topbar:has(#scan-current) .section-controls .icon-btn { min-width:32px; padding-inline:5px; margin-inline:0; }
+  .topbar:has(#scan-current) .section-controls .icon-btn::before { display:none; }
+  .topbar:has(#scan-current) .lang-btn { min-width:36px; }
+}

@@ -88,6 +88,10 @@ every push and pull request, and deployment waits for it.
    For a French original on a catalogue card, set `originalTitle` to
    `{ "lang": "fr", "text": "Original title" }`. Existing `arabicTitle` values remain supported.
 
+### Buyruk and Stalin, the Leader
+
+Use the same spelling for the translator in the shelf entry and the reader’s `translator` field. The home page filter also matches this name. See the [Buyruk edition notes](buyruk/EDITION_NOTES.md) and the [Stalin edition notes](stalin-the-leader/EDITION_NOTES.md) for sources and editing details.
+
 ### Secret Movements in Islam
 
 Mahmoud Ismail’s *Secret Movements in Islam* is work № 13 on the **From the Arabic** shelf. Its reader pairs the English translation with the Arabic transcription of the fifth edition (Sina Publishing, 1997). See the [edition notes](secret-movements-in-islam/EDITION_NOTES.md) for the source and known gaps.

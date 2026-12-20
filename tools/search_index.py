@@ -28,7 +28,7 @@ def normalise(text):
     t = t.replace('ـ', '')
     t = re.sub('[أإآٱ]', 'ا', t)
     t = t.replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
-    return t.lower()
+    return t.lower().replace('ı', 'i')
 
 
 def arabic_stem(w):

@@ -11,7 +11,7 @@
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
   };
   const root = document.documentElement, body = document.body;
-  const LANG_NAMES = { ar: 'Arabic original', de: 'German original', fr: 'French original', zh: 'Chinese original' };
+  const LANG_NAMES = { ar: 'Arabic original', de: 'German original', es: 'Spanish original', tr: 'Turkish original', fr: 'French original', zh: 'Chinese original' };
 
   /* ---------- approximate structural alignment (formerly review-alignment.js) ---------- */
   const isHeading = u => /^h[1-4]$/.test(u.tag);
@@ -80,7 +80,7 @@
     return c;
   }
   // Text of a block as it is published, minus note markers (same result as the text of a cleaned clone).
-  const SKIP_TEXT = '.note-ref,.footnote,.backref,.chapter-pager';
+  const SKIP_TEXT = '.note-ref,.footnote,.backref,.chapter-pager,.page-tools,summary';
   function cleanText(el) {
     let out = '';
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
@@ -102,7 +102,7 @@
     const out = [];
     for (const el of [...sec.children]) {
       const t = el.tagName?.toLowerCase();
-      if (['h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'table'].includes(t) || (t === 'div' && el.classList.contains('gloss-footnote'))) out.push(el);
+      if (['h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'table'].includes(t) || (t === 'div' && el.matches('.gloss-footnote, .edition-page'))) out.push(el);
       else if (['ul', 'ol'].includes(t)) { const lis = [...el.children].filter(x => x.tagName?.toLowerCase() === 'li'); if (lis.length) out.push(...lis); else out.push(el); }
     }
     return out.filter(el => !el.classList?.contains('chapter-pager'));
@@ -516,7 +516,7 @@
       blockId: b.id, sectionKey: b.sectionKey, sectionTitle: b.sectionTitle, blockIndex: b.blockIndex + 1, blockType: b.tag,
       publishedFingerprint: b.publishedFingerprint, publishedText: b.publishedText, proposedText: editValue(b), changed: isChanged(b),
       reviewerNote: noteValue(b), sourceLanguage: CFG.sourceLanguage, sourceText: b.sourceText || null,
-      sourceMapping: CFG.sourceLanguage ? 'proportional source context; paragraph boundaries may differ' : null,
+      sourceMapping: !b.sourceText ? null : CFG.sourceMapping || 'proportional source context; paragraph boundaries may differ',
     }));
     return {
       schema: 'tmoc-translation-review/v1', kind, exportedAt: new Date().toISOString(),
@@ -561,6 +561,7 @@
   function setupReviewNav() {
     navCleanup?.();
     const links = tocLinks(), targets = [];
+    let lastGroup = null;
     links.forEach(a => { const el = reviewNavTarget(a); if (el && !targets.some(x => x.el === el)) targets.push({ a, el }); });
     targets.sort((x, y) => (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
     let raf = 0;
@@ -573,6 +574,12 @@
       let hit = targets[0];
       for (let i = 1; i < targets.length; i++) { if (targets[i].el.getBoundingClientRect().top <= marker) hit = targets[i]; else break; }
       hit.a.classList.add('active');
+      const group = hit.a.closest('.toc-group');
+      if (group && group !== lastGroup) {
+        const toggle = group.querySelector('.toc-toggle');
+        if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+      }
+      lastGroup = group;
       api.setCurrent(`Reviewing · ${hit.a.dataset.title || hit.a.textContent.trim()}`);
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(sync); };
@@ -679,6 +686,18 @@
     renderSelection(false);
     try { const u = new URL(location.href); u.searchParams.set('review', '1'); u.hash = ''; history.replaceState(null, '', u); } catch {}
     if (opts.revealSource) requestAnimationFrame(() => revealSource(opts.revealSource));
+    else if (CFG.sourceMapping && previous.anchor) {
+      const { key, id } = previous.anchor;
+      const match = sectionList.find(s => s.key === key);
+      const sourceKey = document.getElementById(id)?.closest('[data-source-key]')?.dataset.sourceKey;
+      const block = sourceKey && match?.blocks.find(b => b.unit.el.dataset.sourceKey === sourceKey);
+      if (match) {
+        fillSection(sectionList.indexOf(match));
+        const target = block && match.blocks.length > 1 ? 'review-block-' + block.globalIndex : 'review-section-' + slugify(key);
+        const el = document.getElementById(target);
+        if (el) goToTarget(el);
+      }
+    }
   }
   function exit() {
     if (!mode) return;

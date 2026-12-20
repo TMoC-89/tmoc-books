@@ -1,0 +1,1262 @@
+{
+  "searchId": 27,
+  "slug": "buyruk",
+  "path": "buyruk",
+  "pageTitle": "Buyruk — Compiled by Sefer Aytekin",
+  "description": "Sefer Aytekin’s collection of teachings, rituals and manuscript accounts from Anatolia. Read the English translation beside the scanned Turkish edition of 1958.",
+  "languages": [
+    "en",
+    "tr"
+  ],
+  "langKey": "minimal-library-lang-buyruk",
+  "title": {
+    "en": "Buyruk",
+    "tr": "Buyruk"
+  },
+  "subtitle": {
+    "en": "The Command",
+    "tr": "Ankara · 1958"
+  },
+  "author": {
+    "en": "Compiled by Sefer Aytekin",
+    "tr": "Derleyen Sefer Aytekin"
+  },
+  "translator": "Spiros",
+  "edition": {
+    "en": "Ankara · 1958 · Working translation",
+    "tr": "Emek Basım-Yayımevi · Türkçe aslı"
+  },
+  "readerNote": {
+    "en": "Choose Scan to see the Turkish page for the passage at the top of your screen. Choose TR to browse the 1958 edition. Check the scans before quoting the machine transcription.",
+    "tr": "İngilizce çeviri için EN düğmesine basın. Aranabilir metin otomatik olarak oluşturuldu. Alıntı yapmadan önce sayfa görüntüsünü kontrol edin."
+  },
+  "downloads": {
+    "en": "buyruk-english.md",
+    "tr": "buyruk-turkish.md"
+  },
+  "extraDownloads": [
+    {
+      "file": "Buyruk-Sefer-Aytekin-Turkish-English.pdf",
+      "label": {
+        "en": "Original bilingual PDF",
+        "tr": "İki dilli PDF"
+      }
+    }
+  ],
+  "bilingualZip": "buyruk-bilingual.zip",
+  "home": {
+    "href": "../",
+    "label": "Library"
+  },
+  "review": {
+    "slug": "buyruk",
+    "title": "Buyruk",
+    "sourceLanguage": "tr",
+    "sourceLabel": "Turkish original",
+    "sourceMapping": "Printed page and scan",
+    "englishMarkdown": "buyruk-english.md",
+    "sourceMarkdown": "buyruk-turkish.md",
+    "version": "95d04c8475094411"
+  },
+  "nav": {
+    "en": [
+      {
+        "id": "en-opening",
+        "title": "Edition note",
+        "label": "Edition note",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-1",
+        "title": "Buyruk",
+        "label": "Title page",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-3",
+        "title": "Foreword",
+        "label": "Foreword",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-5",
+        "title": "Here begin the accounts of Imam Jaʿfar al-Sadiq",
+        "label": "Imam Jaʿfar al-Sadiq",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-7",
+        "title": "The Assembly of the Forty",
+        "label": "The Assembly of the Forty",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-9",
+        "title": "The mystery of the Real is Truth",
+        "label": "The mystery of the Real is Truth",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-11",
+        "title": "How the Prophet and Ali became musahips",
+        "label": "The Prophet and Ali as musahips",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-12",
+        "title": "Being a pir and being a seeker",
+        "label": "Being a pir and being a seeker",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-18",
+        "title": "What a pir should know",
+        "label": "What a pir should know",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-20",
+        "title": "The countenance of the perfected and of the ignorant",
+        "label": "The perfected and the ignorant",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-21",
+        "title": "An account of the spiritual stations",
+        "label": "Spiritual stations",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-26",
+        "title": "The spiritual teacher and the musahip",
+        "label": "The spiritual teacher and the musahip",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-29",
+        "title": "The Four Gates",
+        "label": "The Four Gates",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-32",
+        "title": "Willing submission",
+        "label": "Willing submission",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-38",
+        "title": "Fidelity is required in spiritual companionship",
+        "label": "Fidelity in companionship",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-40",
+        "title": "The seeker who has a hearth dug",
+        "label": "The seeker who has a hearth dug",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-41",
+        "title": "Joining two seekers as musahips",
+        "label": "Joining two seekers as musahips",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-49",
+        "title": "Joining two musahip pairs as âşinas after their offering of self",
+        "label": "Becoming âşinas",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-50",
+        "title": "Joining two âşina pairs as peşines",
+        "label": "Becoming peşines",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-51",
+        "title": "Taking a seeker through the rite and into the gathering place",
+        "label": "Entering the gathering place",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-52",
+        "title": "How a boy’s pledge is received",
+        "label": "How a boy’s pledge is received",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-54",
+        "title": "How a girl’s pledge is received",
+        "label": "How a girl’s pledge is received",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-55",
+        "title": "Taking the tithe from a seeker’s household",
+        "label": "Taking the tithe from a seeker’s household",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-56",
+        "title": "The master’s due and the bedding due",
+        "label": "The master’s due and the bedding due",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-57",
+        "title": "Here is set forth the Book of the Path, my Shah",
+        "label": "The Book of the Path",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-63",
+        "title": "Who may become a musahip to whom?",
+        "label": "Who may become a musahip to whom?",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-66",
+        "title": "Niyaz, the act of reverence",
+        "label": "Niyaz, the act of reverence",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-67",
+        "title": "Theft",
+        "label": "Theft",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-69",
+        "title": "The way of the Sufi",
+        "label": "The way of the Sufi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-72",
+        "title": "The twelve obligations",
+        "label": "The twelve obligations",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-74",
+        "title": "The Four Gates",
+        "label": "The Four Gates",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-77",
+        "title": "The khalifa, pir, and reciter",
+        "label": "The khalifa, pir, and reciter",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-79",
+        "title": "Gabriel receives the rite of the staff",
+        "label": "Gabriel receives the rite of the staff",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-80",
+        "title": "The way of the Path",
+        "label": "The way of the Path",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-81",
+        "title": "The crown",
+        "label": "The crown",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-83",
+        "title": "The services of the Way",
+        "label": "The services of the Way",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-85",
+        "title": "Adam and Gabriel become brothers and share food",
+        "label": "Adam and Gabriel become brothers",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-87",
+        "title": "Muhammad gives Ali his hand",
+        "label": "Muhammad gives Ali his hand",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-89",
+        "title": "The twelve acts of the Path",
+        "label": "The twelve acts of the Path",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-90",
+        "title": "Praise of the Imams",
+        "label": "Praise of the Imams",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-92",
+        "title": "Affirmation and surrender",
+        "label": "Affirmation and surrender",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-95",
+        "title": "The greater world and the lesser world",
+        "label": "The greater world and the lesser world",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-99",
+        "title": "Answers to difficult questions",
+        "label": "Answers to difficult questions",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-110",
+        "title": "The Basmala",
+        "label": "The Basmala",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-112",
+        "title": "Hû",
+        "label": "Hû",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-113",
+        "title": "Becoming brothers",
+        "label": "Becoming brothers",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-114",
+        "title": "Three sunnas and seven obligations",
+        "label": "Three sunnas and seven obligations",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-116",
+        "title": "Twelve observances",
+        "label": "Twelve observances",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-117",
+        "title": "Celibacy",
+        "label": "Celibacy",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-120",
+        "title": "Companions should live in the same place",
+        "label": "Companions should live in the same place",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-121",
+        "title": "Who may not come to the cem or eat the sacrifice?",
+        "label": "Who may attend the cem?",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-122",
+        "title": "Sufis are bound to their guide and tutor",
+        "label": "Sufis are bound to their guide and tutor",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-124",
+        "title": "Seven occasions for the ritual staff",
+        "label": "Seven occasions for the ritual staff",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-128",
+        "title": "Three kinds of disciple",
+        "label": "Three kinds of disciple",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-129",
+        "title": "The musahip, spiritual teacher, master, guide, and Sufi",
+        "label": "The five spiritual roles",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-131",
+        "title": "The qualities of Sufism",
+        "label": "The qualities of Sufism",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-139",
+        "title": "Brothers of the four gates",
+        "label": "Brothers of the four gates",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-141",
+        "title": "The observance for visiting the pir",
+        "label": "Visiting the pir",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-142",
+        "title": "Seven things one does not give away",
+        "label": "Seven things one does not give away",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-143",
+        "title": "Honey, milk and the apple",
+        "label": "Honey, milk and the apple",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-144",
+        "title": "Muhammad receives the rite of the Tuba tree",
+        "label": "Muhammad receives the rite of the Tuba tree",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-147",
+        "title": "How Kamber’s breath was purified",
+        "label": "How Kamber’s breath was purified",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-148",
+        "title": "The greeting of peace",
+        "label": "The greeting of peace",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-149",
+        "title": "Companions need no invitation. Those bound in love must be invited",
+        "label": "Who needs an invitation?",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-150",
+        "title": "The Shi‘a school",
+        "label": "The Shi‘a school",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-153",
+        "title": "Part Two",
+        "label": "Part Two",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-155",
+        "title": "From the Maraş manuscript",
+        "label": "From the Maraş manuscript",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-164",
+        "title": "From the Alaca manuscript",
+        "label": "From the Alaca manuscript",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-179",
+        "title": "An account of the covenant of spiritual companionship",
+        "label": "The covenant of companionship",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-195",
+        "title": "From the Gümüşhacıköy manuscript",
+        "label": "From the Gümüşhacıköy manuscript",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-202",
+        "title": "From the Malatya manuscript",
+        "label": "From the Malatya manuscript",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-216",
+        "title": "From the first Hacıbektaş manuscript",
+        "label": "Hacıbektaş manuscript I",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-234",
+        "title": "From the second Hacıbektaş manuscript",
+        "label": "Hacıbektaş manuscript II",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-260",
+        "title": "Gülbenks and ritual declarations",
+        "label": "Gülbenks and ritual declarations",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-263",
+        "title": "Prayer of the ritual cord",
+        "label": "Prayer of the ritual cord",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-265",
+        "title": "Declaration at the lamp",
+        "label": "Declaration at the lamp",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-269",
+        "title": "Prayer at the dâr after receiving the pledge",
+        "label": "Prayer after the pledge",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-271",
+        "title": "Contents",
+        "label": "Contents",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-272",
+        "title": "Contents, continued",
+        "label": "Contents, continued",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-page-276",
+        "title": "Back cover",
+        "label": "Back cover",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "en-references",
+        "title": "References",
+        "kind": "notes",
+        "level": 1
+      }
+    ],
+    "tr": [
+      {
+        "id": "tr-opening",
+        "title": "Kapak",
+        "label": "Kapak",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-1",
+        "title": "Buyruk",
+        "label": "Buyruk",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-3",
+        "title": "Önsöz",
+        "label": "Önsöz",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-5",
+        "title": "Menâkıb-ı İmam Cafer Sadık",
+        "label": "Menâkıb-ı İmam Cafer Sadık",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-7",
+        "title": "Kırkların cemi",
+        "label": "Kırkların cemi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-9",
+        "title": "Hakkın sırrı hakikat",
+        "label": "Hakkın sırrı hakikat",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-11",
+        "title": "Peygamber ile Ali’nin musahip olması",
+        "label": "Peygamber ile Ali’nin musahip olması",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-12",
+        "title": "Pirlik ve taliplik",
+        "label": "Pirlik ve taliplik",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-18",
+        "title": "Pir olan neler bilmeli",
+        "label": "Pir olan neler bilmeli",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-20",
+        "title": "Vech-i kâmil, vech-i cahil",
+        "label": "Vech-i kâmil, vech-i cahil",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-21",
+        "title": "Makamlar beyan olunur",
+        "label": "Makamlar beyan olunur",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-26",
+        "title": "Mürebbi ve musahip",
+        "label": "Mürebbi ve musahip",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-29",
+        "title": "Dört kapı",
+        "label": "Dört kapı",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-32",
+        "title": "Teslim-i rıza",
+        "label": "Teslim-i rıza",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-38",
+        "title": "Musahiplikte sadakat",
+        "label": "Musahiplikte sadakat",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-40",
+        "title": "Ocak kazdıran talip",
+        "label": "Ocak kazdıran talip",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-41",
+        "title": "İki talibi musahip eylemek",
+        "label": "İki talibi musahip eylemek",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-49",
+        "title": "Öz kurbanı vermiş iki musahibi âşina eylemek",
+        "label": "Öz kurbanı vermiş iki musahibi âşina eylemek",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-50",
+        "title": "Peşine",
+        "label": "Peşine",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-51",
+        "title": "Talibi erkândan geçirmek",
+        "label": "Talibi erkândan geçirmek",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-52",
+        "title": "Oğlan ikrarı almanın tarifi",
+        "label": "Oğlan ikrarı almanın tarifi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-54",
+        "title": "Kız ikrarı almanın tarifi",
+        "label": "Kız ikrarı almanın tarifi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-55",
+        "title": "Bir talibin evini ondalamanın tarifi",
+        "label": "Bir talibin evini ondalamanın tarifi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-56",
+        "title": "Üstat hakkı ve döşek hakkı",
+        "label": "Üstat hakkı ve döşek hakkı",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-57",
+        "title": "Tarikname",
+        "label": "Tarikname",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-63",
+        "title": "Kim kim ile musahip olur?",
+        "label": "Kim kim ile musahip olur?",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-66",
+        "title": "Niyaz",
+        "label": "Niyaz",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-67",
+        "title": "Hırsızlık",
+        "label": "Hırsızlık",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-69",
+        "title": "Sufinin yolu",
+        "label": "Sufinin yolu",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-72",
+        "title": "On iki farz",
+        "label": "On iki farz",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-74",
+        "title": "Dört kapı",
+        "label": "Dört kapı",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-77",
+        "title": "Halife, pir, zakir",
+        "label": "Halife, pir, zakir",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-79",
+        "title": "Cebrail’in tariklenmesi",
+        "label": "Cebrail’in tariklenmesi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-80",
+        "title": "Tarikat yolu",
+        "label": "Tarikat yolu",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-81",
+        "title": "Taç",
+        "label": "Taç",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-83",
+        "title": "Yolun hizmetleri",
+        "label": "Yolun hizmetleri",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-85",
+        "title": "Âdem’le Cebrail’in musahipliği",
+        "label": "Âdem’le Cebrail’in musahipliği",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-87",
+        "title": "Muhammed’in elini Ali’ye vermesi",
+        "label": "Muhammed’in elini Ali’ye vermesi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-89",
+        "title": "Tarikatın on iki işleği",
+        "label": "Tarikatın on iki işleği",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-90",
+        "title": "İmamların övgüsü",
+        "label": "İmamların övgüsü",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-92",
+        "title": "Tasdik ve teslim",
+        "label": "Tasdik ve teslim",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-95",
+        "title": "Büyük âlem, küçük âlem",
+        "label": "Büyük âlem, küçük âlem",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-99",
+        "title": "Müşküllerin cevabı",
+        "label": "Müşküllerin cevabı",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-110",
+        "title": "Besmele",
+        "label": "Besmele",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-112",
+        "title": "Hû",
+        "label": "Hû",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-113",
+        "title": "Karındaş olmak",
+        "label": "Karındaş olmak",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-114",
+        "title": "Üç sünnet, yedi farz",
+        "label": "Üç sünnet, yedi farz",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-116",
+        "title": "On iki erkân",
+        "label": "On iki erkân",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-117",
+        "title": "Mücerretlik",
+        "label": "Mücerretlik",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-120",
+        "title": "Musahip aynı yerde olmalı",
+        "label": "Musahip aynı yerde olmalı",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-121",
+        "title": "Ceme gelmek, kurban yemek kime haram?",
+        "label": "Ceme gelmek, kurban yemek kime haram?",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-122",
+        "title": "Sufiler mürşide bağlıdır",
+        "label": "Sufiler mürşide bağlıdır",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-124",
+        "title": "Tarik çalmak yedidir",
+        "label": "Tarik çalmak yedidir",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-128",
+        "title": "Mürit üç türlüdür",
+        "label": "Mürit üç türlüdür",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-129",
+        "title": "Musahip, mürebbi, mürşit, rehber, sufi",
+        "label": "Musahip, mürebbi, mürşit, rehber, sufi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-131",
+        "title": "Sufiliğin vasıfları",
+        "label": "Sufiliğin vasıfları",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-139",
+        "title": "Dört kapı kardeşi",
+        "label": "Dört kapı kardeşi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-141",
+        "title": "Piri ziyaret erkânı",
+        "label": "Piri ziyaret erkânı",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-142",
+        "title": "Cömertlik yapılmayan yedi nesne",
+        "label": "Cömertlik yapılmayan yedi nesne",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-143",
+        "title": "Bal, süt, elma",
+        "label": "Bal, süt, elma",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-144",
+        "title": "Muhammed’in Tuba ağacı ile tariklenmesi",
+        "label": "Muhammed’in Tuba ağacı ile tariklenmesi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-147",
+        "title": "Kamber’in nefesinin pak edilmesi",
+        "label": "Kamber’in nefesinin pak edilmesi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-148",
+        "title": "Selâm",
+        "label": "Selâm",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-149",
+        "title": "Musahipler teklifsizdir",
+        "label": "Musahipler teklifsizdir",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-150",
+        "title": "Şia mezhebi",
+        "label": "Şia mezhebi",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-153",
+        "title": "İkinci kısım · Ekler",
+        "label": "İkinci kısım · Ekler",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-155",
+        "title": "Maraş nüshasından",
+        "label": "Maraş nüshasından",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-164",
+        "title": "Alaca nüshasından",
+        "label": "Alaca nüshasından",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-179",
+        "title": "Musahip kavli",
+        "label": "Musahip kavli",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-195",
+        "title": "Gümüşhacıköy nüshasından",
+        "label": "Gümüşhacıköy nüshasından",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-202",
+        "title": "Malatya nüshasından",
+        "label": "Malatya nüshasından",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-216",
+        "title": "Birinci Hacıbektaş nüshasından",
+        "label": "Birinci Hacıbektaş nüshasından",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-234",
+        "title": "İkinci Hacıbektaş nüshasından",
+        "label": "İkinci Hacıbektaş nüshasından",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-260",
+        "title": "Gülbenk ve tercümanlar",
+        "label": "Gülbenk ve tercümanlar",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-263",
+        "title": "Tığbend duası",
+        "label": "Tığbend duası",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-265",
+        "title": "Çerağ tercümanı",
+        "label": "Çerağ tercümanı",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-269",
+        "title": "İkrar aldıktan sonra dâr gülbengi",
+        "label": "İkrar aldıktan sonra dâr gülbengi",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-271",
+        "title": "İçindekiler",
+        "label": "İçindekiler",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-272",
+        "title": "İçindekiler · Devamı",
+        "label": "İçindekiler · Devamı",
+        "level": 2,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-page-276",
+        "title": "Arka kapak",
+        "label": "Arka kapak",
+        "level": 1,
+        "kind": "chapter"
+      },
+      {
+        "id": "tr-references",
+        "title": "Kaynaklar ve notlar",
+        "kind": "notes",
+        "level": 1
+      }
+    ]
+  },
+  "printedPages": 272,
+  "contentsGroups": [
+    {
+      "start": "opening",
+      "en": "Opening pages",
+      "tr": "Başlangıç"
+    },
+    {
+      "start": "page-5",
+      "en": "Imam Jaʿfar and the Forty",
+      "tr": "İmam Cafer ve Kırklar"
+    },
+    {
+      "start": "page-12",
+      "en": "Pirs and seekers",
+      "tr": "Pirler ve talipler"
+    },
+    {
+      "start": "page-38",
+      "en": "Companionship and vows",
+      "tr": "Musahiplik ve ikrar"
+    },
+    {
+      "start": "page-57",
+      "en": "The Book of the Path",
+      "tr": "Tarikname"
+    },
+    {
+      "start": "page-77",
+      "en": "Rituals and service",
+      "tr": "Erkân ve hizmetler"
+    },
+    {
+      "start": "page-99",
+      "en": "Questions and teachings",
+      "tr": "Sorular ve öğütler"
+    },
+    {
+      "start": "page-120",
+      "en": "Community life",
+      "tr": "Topluluk hayatı"
+    },
+    {
+      "start": "page-139",
+      "en": "Visits and customs",
+      "tr": "Ziyaret ve âdetler"
+    },
+    {
+      "start": "page-153",
+      "en": "The manuscripts",
+      "tr": "Yazma nüshalar"
+    },
+    {
+      "start": "page-260",
+      "en": "Prayers and blessings",
+      "tr": "Dualar ve gülbenkler"
+    },
+    {
+      "start": "page-271",
+      "en": "Contents and back cover",
+      "tr": "İçindekiler ve arka kapak"
+    }
+  ]
+}

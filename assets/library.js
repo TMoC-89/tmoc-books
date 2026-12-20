@@ -37,15 +37,30 @@
   const filters = $('.filters');
   if (filters) {
     const buttons = $$('[data-filter]', filters), shelves = $$('.shelf'), wrap = $('.shelves'), status = $('#result-count');
+    const input = $('#book-filter'), empty = $('#no-books');
+    const fold = s => s.normalize('NFKD').toLowerCase().replace(/[\p{M}ـ]/gu, '').replace(/ı/g, 'i');
+    const names = new Map($$('.book-card').map(a => [a.parentElement,
+      fold($$('h3, .card-sub, .card-original, .card-author, .card-credit bdi', a).map(el => el.textContent).join(' '))]));
+    let language = 'all';
+    function update() {
+      const words = fold(input.value).trim().split(/\s+/);
+      let count = 0;
+      for (const [item, name] of names) item.hidden = !words.every(w => name.includes(w));
+      for (const shelf of shelves) {
+        const found = $$('li:not([hidden])', shelf).length;
+        shelf.hidden = !found || (language !== 'all' && shelf.dataset.shelf !== language);
+        if (!shelf.hidden) count += found;
+      }
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === language)));
+      wrap.classList.toggle('filtered', language !== 'all' || words[0] !== '');
+      empty.hidden = count !== 0;
+      status.textContent = count + (count === 1 ? ' work' : ' works');
+    }
     filters.hidden = false;
-    buttons.forEach(b => b.addEventListener('click', () => {
-      const f = b.dataset.filter;
-      let n = 0;
-      shelves.forEach(s => { s.hidden = f !== 'all' && s.dataset.shelf !== f; if (!s.hidden) n += $$('.book-card', s).length; });
-      buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      wrap.classList.toggle('filtered', f !== 'all');
-      status.textContent = f === 'all' ? `Showing all ${n} works` : `${n} ${n === 1 ? 'work' : 'works'} translated from ${b.firstChild.textContent.trim()}`;
-    }));
+    input.addEventListener('input', update);
+    buttons.forEach(b => b.addEventListener('click', () => { language = b.dataset.filter; update(); }));
+    $('button', empty).addEventListener('click', () => { input.value = ''; language = 'all'; update(); input.focus(); });
+    update();
   }
 
   /* Reading progress saved by the reader: a "continue" strip and a meter on each card. */

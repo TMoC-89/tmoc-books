@@ -1,0 +1,711 @@
+{
+  "searchId": 28,
+  "slug": "stalin-the-leader",
+  "path": "stalin-the-leader",
+  "pageTitle": "Stalin, the Leader — Jaime Canales Garrido",
+  "description": "Jaime Canales Garrido follows Stalin from his childhood in Georgia through the October Revolution and the early Soviet years. Volume I, in English and Spanish, with the original photographs and notes.",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "langKey": "minimal-library-lang-stalin-the-leader",
+  "title": {
+    "en": "Stalin, the Leader",
+    "es": "Stalin, el líder"
+  },
+  "subtitle": {
+    "en": "Volume I",
+    "es": "Tomo I"
+  },
+  "author": {
+    "en": "Jaime Canales Garrido",
+    "es": "Jaime Canales Garrido"
+  },
+  "translator": "catEat",
+  "edition": {
+    "en": "Editorial Templando el Acero · December 2021",
+    "es": "Editorial Templando el Acero · Diciembre de 2021"
+  },
+  "readerNote": {
+    "en": "Select ES to read the Spanish original. The translation notes are available under Downloads.",
+    "es": "Pulsa EN para leer la traducción al inglés. Las notas de traducción están disponibles en Descargas."
+  },
+  "downloads": {
+    "en": "stalin-the-leader-english.md",
+    "es": "stalin-the-leader-spanish.md"
+  },
+  "extraDownloads": [
+    {
+      "file": "TRANSLATION-NOTES.md",
+      "label": {
+        "en": "Translation notes",
+        "es": "Notas de traducción"
+      }
+    }
+  ],
+  "bilingualZip": "stalin-the-leader-bilingual.zip",
+  "home": {
+    "href": "../",
+    "label": "Library"
+  },
+  "review": {
+    "slug": "stalin-the-leader",
+    "title": "Stalin, the Leader",
+    "sourceLanguage": "es",
+    "sourceLabel": "Spanish original",
+    "sourceMapping": "Matching passages in the supplied texts",
+    "englishMarkdown": "stalin-the-leader-english.md",
+    "sourceMarkdown": "stalin-the-leader-spanish.md",
+    "version": "b91d59ec47876ccd"
+  },
+  "nav": {
+    "en": [
+      {
+        "id": "en-section-1",
+        "title": "Stalin, the Leader",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-2",
+        "title": "Prologue",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-3",
+        "title": "Introduction",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-4",
+        "title": "Chapter I. 1878: The long road begins",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-5",
+        "title": "A little prehistory",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-6",
+        "title": "Chapter II. Soso, the future leader, is born",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-7",
+        "title": "At the seminary",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-8",
+        "title": "The apprentice on the way to becoming a journeyman",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-9",
+        "title": "First exile",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-10",
+        "title": "Chapter III. Koba the journeyman",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-11",
+        "title": "Second exile",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-12",
+        "title": "Back in Baku again",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-13",
+        "title": "Third exile, second in Solvychegodsk",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-14",
+        "title": "Chapter IV. Master of the revolution",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-15",
+        "title": "The famous pseudonym",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-16",
+        "title": "The fifth exile",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-17",
+        "title": "Was Stalin an agent of the tsarist secret police?",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-18",
+        "title": "The democratic-bourgeois February revolution",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-19",
+        "title": "The October Revolution",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-20",
+        "title": "Chapter V. Socialist Soviet Russia is born",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-21",
+        "title": "The peace of Brest-Litovsk",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-22",
+        "title": "Birth of the Red Army",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-23",
+        "title": "People’s Commissar for Nationalities",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-24",
+        "title": "“War communism”",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-25",
+        "title": "Chapter VI. Trotsky",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-26",
+        "title": "Introductory note",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-27",
+        "title": "Leiba Davidovich Bronstein",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-28",
+        "title": "Lev, or Leon, Trotsky",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-29",
+        "title": "Parvus",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-30",
+        "title": "The revolution of 1905–1907 and the political defeats",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-31",
+        "title": "People’s Commissar for Defense",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-32",
+        "title": "Bibliography",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-33",
+        "title": "Period from 1878 to 1918",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-34",
+        "title": "I. Official documents of the Soviet state",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-35",
+        "title": "Official documents of the CP (b) – CPSU",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-36",
+        "title": "State archives of the Russian Federation",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-37",
+        "title": "Archive of the contemporary history of Russia",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-38",
+        "title": "II. Literature in Russian",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-39",
+        "title": "III. Literature in Spanish, English, French and Portuguese",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-40",
+        "title": "Scholarly journals in Russian",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-41",
+        "title": "Daily and periodical publications",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-42",
+        "title": "Internet sources",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-43",
+        "title": "List of abbreviations of Russian and Soviet institutions",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "en-section-44",
+        "title": "Photographs",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-45",
+        "title": "Notes",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "en-section-46",
+        "title": "References",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      }
+    ],
+    "es": [
+      {
+        "id": "es-section-1",
+        "title": "Stalin, el líder",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-2",
+        "title": "Prólogo",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-3",
+        "title": "Introducción",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-4",
+        "title": "Capítulo I. 1878: Se inicia el largo camino",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-5",
+        "title": "Un poco de prehistoria",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-6",
+        "title": "Capítulo II. Nace Soso, el futuro líder",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-7",
+        "title": "En el seminario",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-8",
+        "title": "El aprendiz en camino de ser oficial",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-9",
+        "title": "Primer destierro",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-10",
+        "title": "Capítulo III. El oficial Koba",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-11",
+        "title": "Segundo destierro",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-12",
+        "title": "Nuevamente en Bakú",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-13",
+        "title": "Tercer destierro, segundo en Solvychegodsk",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-14",
+        "title": "Capítulo IV. Maestro de la revolución",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-15",
+        "title": "El famoso seudónimo",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-16",
+        "title": "El quinto destierro",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-17",
+        "title": "¿Fue Stalin agente de la policía secreta zarista?",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-18",
+        "title": "La revolución democrático-burguesa de febrero",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-19",
+        "title": "La revolución de octubre",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-20",
+        "title": "Capítulo V. Nace la Rusia socialista soviética",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-21",
+        "title": "La paz de Brest-Litovsk",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-22",
+        "title": "Nacimiento del Ejército Rojo",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-23",
+        "title": "Comisario del pueblo de las nacionalidades",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-24",
+        "title": "El “comunismo de guerra”",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-25",
+        "title": "Capítulo VI. Trotsky",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-26",
+        "title": "Nota introductoria",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-27",
+        "title": "Leiba Davídovich Bronshtein",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-28",
+        "title": "Lev o León Trotsky",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-29",
+        "title": "Parvus",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-30",
+        "title": "La revolución de 1905-1907 y las derrotas políticas",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-31",
+        "title": "Comisario del pueblo de defensa",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-32",
+        "title": "Bibliografía",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-33",
+        "title": "Período de 1878 a 1918",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-34",
+        "title": "I. Documentos oficiales del Estado soviético",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-35",
+        "title": "Documentos oficiales del PC (b) – PCUS",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-36",
+        "title": "Archivos estatales de la Federación Rusa",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-37",
+        "title": "Archivo de la historia reciente de Rusia",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-38",
+        "title": "II. Literatura en lengua rusa",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-39",
+        "title": "III. Literatura en español, inglés, frances, portugués",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-40",
+        "title": "Revistas científicas en ruso",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-41",
+        "title": "Publicaciones diarias y periódicas",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-42",
+        "title": "Fuentes en internet",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-43",
+        "title": "Lista de abreviaturas de instituciones rusas y soviéticas",
+        "level": 2,
+        "kind": "section",
+        "expanded": false
+      },
+      {
+        "id": "es-section-44",
+        "title": "Fotografías",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-45",
+        "title": "Notas",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      },
+      {
+        "id": "es-section-46",
+        "title": "Referencias",
+        "level": 1,
+        "kind": "chapter",
+        "expanded": false
+      }
+    ]
+  }
+}

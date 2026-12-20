@@ -1,3 +1,10 @@
+# Buyruk and Stalin, the Leader · Volume I
+
+- Added the Turkish and Spanish shelves and credited Spiros and catEat on each card and reader cover.
+- Added a collection filter for titles, authors and translators. Full-text search now includes Spanish and Turkish.
+- Paired Buyruk by printed page and Stalin by passage. Added a printed-page jump, scans, photographs and download bundles.
+- Restored missing passages in Buyruk after checking 25 randomly selected pages. Added linked reading notes, continuous English text, grouped contents, a heading search and a Scan button that follows the reader’s place.
+
 # Secret Movements in Islam — 26 November 2026
 
 - Added Mahmoud Ismail’s *Secret Movements in Islam* (*الحركات السرية في الإسلام*) as work № 13 and the latest addition to the Arabic shelf. The reader pairs the final English translation with the Arabic transcription of the 1997 fifth edition.
